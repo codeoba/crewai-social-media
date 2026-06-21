@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Master Agentic Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Markdown Parser to render HTML dynamically -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Chart.js for premium analytics visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="glass-bg"></div>
+    
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div>
+                <div class="logo-area">
+                    <span class="logo-icon">🚀</span>
+                    <h1>MasterAgent</h1>
+                </div>
+                
+                <div class="api-key-container">
+                    <label for="api-key-input">Gemini API Key:</label>
+                    <input type="password" id="api-key-input" placeholder="Weka API Key...">
+                </div>
+
+                <div class="smtp-container">
+                    <label>📧 SMTP Server Configuration</label>
+                    <input type="text" id="smtp-server" placeholder="SMTP Server (smtp.gmail.com)">
+                    <input type="text" id="smtp-port" placeholder="Port (587)">
+                    <input type="text" id="smtp-user" placeholder="SMTP Username">
+                    <input type="password" id="smtp-pass" placeholder="SMTP Password">
+                    <input type="text" id="smtp-sender" placeholder="Sender Email">
+                    <button id="save-smtp-btn" class="btn-secondary small-btn">Hifadhi SMTP</button>
+                    <span id="smtp-status">SMTP Not Saved</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <div class="menu-category">MAWAKALA (CREWS)</div>
+                <button class="nav-item active" data-tab="crews" data-domain="marketing">
+                    <span class="icon">📢</span> Content Marketing
+                </button>
+                <button class="nav-item" data-tab="crews" data-domain="competitor">
+                    <span class="icon">⚔️</span> Competitor SWOT
+                </button>
+                <button class="nav-item" data-tab="crews" data-domain="leads">
+                    <span class="icon">🎯</span> Lead Outreach
+                </button>
+                <button class="nav-item special" data-tab="crews" data-domain="universal">
+                    <span class="icon">🌌</span> Universal Agent
+                </button>
+
+                <div class="menu-category" style="margin-top: 15px;">ELITE PANELS</div>
+                <button class="nav-item" data-tab="analytics">
+                    <span class="icon">📊</span> Visual Analytics
+                </button>
+                <button class="nav-item" data-tab="deck">
+                    <span class="icon">🎬</span> Pitch Deck (Wasilisho)
+                </button>
+                <button class="nav-item" data-tab="chat">
+                    <span class="icon">💬</span> Chat na Data (AI)
+                </button>
+                <button class="nav-item" data-tab="scheduler">
+                    <span class="icon">📅</span> Kazi Iliyoratibiwa
+                </button>
+                <button class="nav-item" data-tab="config">
+                    <span class="icon">⚙️</span> Mipangilio ya AI
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer" style="border-top: 1px solid var(--border-color); padding-top: 15px; margin-top: 15px; font-size: 11px; display: flex; flex-direction: column; gap: 4px;">
+                <p>Status: <span id="api-status">Connected</span></p>
+                <p>Mfumo: <strong>MasterAgent v1.0.0 (Elite)</strong></p>
+                <p>Mwandishi: <strong>Mohamed Nurdin Mgaza</strong></p>
+                <p>Barua Pepe: <a href="mailto:Codeoba@gmail.com" style="color: var(--accent-blue);">Codeoba@gmail.com</a></p>
+                <p>Simu: <a href="tel:+255687001775" style="color: var(--accent-blue);">+255687001775</a></p>
+                <p>Location: <strong>Tanzania 🇹🇿</strong></p>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <header class="header">
+                <div class="title-section">
+                    <h2 id="current-domain-title">Content & Marketing Crew</h2>
+                    <p id="current-domain-desc">Mawakala wanafanya utafiti mtandaoni na kuandaa maudhui kamili ya biashara yako.</p>
+                </div>
+            </header>
+
+            <!-- 1. CREWS VIEW (Default Workspace) -->
+            <div id="crews-view" class="view-panel active">
+                <div class="workspace-grid">
+                    <!-- Control Panel Card -->
+                    <section class="card control-card">
+                        <div class="input-group">
+                            <label id="input-label" for="user-input">Mada ya Utafiti (Topic):</label>
+                            <input type="text" id="user-input" placeholder="Mfano: Artificial Intelligence katika Kilimo cha Tanzania">
+                            <small id="input-help">Mawakala watatumia internet kupata takwimu za leo.</small>
+                        </div>
+                        
+                        <div class="file-upload-group">
+                            <label for="file-upload">Pakia Faili (PDF/Text context):</label>
+                            <div class="file-input-wrapper">
+                                 <input type="file" id="file-upload" accept=".pdf,.txt,.csv">
+                            </div>
+                            <span id="file-upload-status">No file chosen</span>
+                        </div>
+                        
+                        <button id="launch-btn" class="glowing-btn">Anzisha Timu ya Mawakala 🚀</button>
+                    </section>
+
+                    <!-- Visualizer Card -->
+                    <section class="card visualizer-card">
+                        <h3>Timu ya Mawakala (Active Agent Tracker)</h3>
+                        <div class="agent-nodes">
+                            <div class="agent-node" id="node-researcher">
+                                <div class="node-avatar">🔍</div>
+                                <p>Mtafiti</p>
+                                <span class="node-status">Standby</span>
+                            </div>
+                            <div class="agent-node" id="node-writer">
+                                <div class="node-avatar">✍️</div>
+                                <p>Mwandishi</p>
+                                <span class="node-status">Standby</span>
+                            </div>
+                            <div class="agent-node" id="node-editor">
+                                <div class="node-avatar">⚖️</div>
+                                <p>Mhariri</p>
+                                <span class="node-status">Standby</span>
+                            </div>
+                        </div>
+                    </section>
+     
+                    <!-- Real-time Terminal Card -->
+                    <section class="card terminal-card">
+                        <div class="terminal-header">
+                            <div class="dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="terminal-title">Agent Thought Stream (Live Logs)</span>
+                        </div>
+                        <div class="terminal-body" id="logs-console">
+                            <p class="sys-msg">[SYSTEM]: Mfumo uko tayari. Chagua kada, weka kigezo, kisha gonga 'Anzisha'.</p>
+                        </div>
+                    </section>
+     
+                    <!-- Final Result Output Card -->
+                    <section class="card result-card">
+                        <div class="result-header">
+                            <h3>Matokeo ya Mwisho (Final Output)</h3>
+                            <div class="export-buttons">
+                                <select id="lang-select" class="btn-secondary" style="display: none;">
+                                    <option value="">Tafsiri Ripoti... 🌍</option>
+                                    <option value="Kiswahili">Swahili 🇹🇿</option>
+                                    <option value="English">English 🇬🇧</option>
+                                    <option value="French">French 🇫🇷</option>
+                                    <option value="Arabic">Arabic 🇦🇪</option>
+                                </select>
+                                <button id="listen-btn" class="btn-secondary" style="display: none;">🎙️ Sikiliza Sauti</button>
+                                <button id="download-btn" class="btn-secondary" style="display: none;">Export .MD</button>
+                                <button id="download-pdf-btn" class="btn-secondary" style="display: none;">Export .PDF</button>
+                                <button id="download-csv-btn" class="btn-secondary" style="display: none;">Download Leads CSV</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Split Layout for Text Results vs Live Mockups -->
+                        <div class="result-split-layout">
+                            <div class="result-body markdown-body" id="result-output">
+                                <p class="placeholder-text">Marekebisho na matokeo yataonekana hapa pindi mawakala wanapomaliza kazi yao.</p>
+                            </div>
+                            
+                            <!-- Mockups Preview Column -->
+                            <div class="mockup-column-panel" id="dynamic-mockup-panel" style="display: none;">
+                                <!-- Tab switcher for posts -->
+                                <div class="mockup-tab-switcher" id="social-mockup-tabs" style="display: none;">
+                                    <button class="mockup-tab-btn active" data-platform="instagram">Instagram</button>
+                                    <button class="mockup-tab-btn" data-platform="linkedin">LinkedIn</button>
+                                    <button class="mockup-tab-btn" data-platform="facebook">Facebook</button>
+                                    <button class="mockup-tab-btn" data-platform="threads">Threads</button>
+                                </div>
+                                
+                                <!-- 1. SMARTPHONE PREVIEW -->
+                                <div class="phone-mockup" id="phone-preview-box" style="display: none;">
+                                    <div class="phone-screen">
+                                        <div class="phone-header">
+                                            <div class="phone-speaker"></div>
+                                            <div class="phone-camera"></div>
+                                        </div>
+                                        <div class="app-screen">
+                                            <div class="app-header">
+                                                <span class="app-avatar">🦁</span>
+                                                <div class="app-user-info">
+                                                    <strong id="mockup-user-name">Biashara Yako</strong>
+                                                    <small id="mockup-post-time">Sasa Hivi</small>
+                                                </div>
+                                            </div>
+                                            <div class="app-content-image">
+                                                <img id="mockup-post-image" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=600" alt="Post Graphic">
+                                            </div>
+                                            <div class="app-interaction">
+                                                <span>❤️ 2,845 Likes</span>
+                                                <span>💬 412 Comments</span>
+                                            </div>
+                                            <div class="app-caption">
+                                                <p id="mockup-post-caption">Maudhui ya Instagram yataonekana hapa...</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 2. COMPETITOR IFRAME PREVIEW -->
+                                <div class="competitor-frame-preview" id="competitor-preview-box" style="display: none;">
+                                    <h4>Wavuti Live ya Mshindani</h4>
+                                    <iframe id="competitor-iframe" src="" style="width:100%; height:320px; border:1px solid rgba(255,255,255,0.1); border-radius:12px; background:#fff;"></iframe>
+                                </div>
+
+                                <!-- 3. EMAIL INTERACTIVE OUTBOX -->
+                                <div class="email-outbox-preview" id="email-preview-box" style="display: none;">
+                                    <h4>Kituo cha Kutuma Cold Email (Outbox)</h4>
+                                    <div class="input-group">
+                                        <label>Mpokeaji (Recipient Email):</label>
+                                        <input type="email" id="email-recip" placeholder="mteja@kampuni.com">
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Kichwa cha Habari (Subject):</label>
+                                        <input type="text" id="email-subj" placeholder="Cold outreach...">
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Ujumbe (Email Body):</label>
+                                        <textarea id="email-body" rows="7" placeholder="Andika barua pepe yako..."></textarea>
+                                    </div>
+                                    <button id="send-direct-btn" class="glowing-btn small-btn" style="margin-top: 10px;">Tuma Sasa 🚀</button>
+                                    <span id="email-direct-status" style="margin-left: 10px; font-size:12px;"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- 2. ANALYTICS VIEW -->
+            <div id="analytics-view" class="view-panel card">
+                <div class="analytics-header">
+                    <h3>Visual Analytics Dashboard</h3>
+                    <p>Uchambuzi wa takwimu, mwenendo wa soko, na ubora wa leads zilizopatikana na mawakala.</p>
+                </div>
+                <div class="analytics-grid">
+                    <div class="chart-card">
+                        <h4>Mwenendo na Thamani ya Soko (Market Value Index)</h4>
+                        <canvas id="market-chart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Uchambuzi wa Kiushindani na Sentiment (Pie Chart)</h4>
+                        <canvas id="competitor-chart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Price comparison section -->
+                <div class="price-comparison-section" style="margin-top: 25px;">
+                    <h4>💸 Live Price Comparison Matrix</h4>
+                    <div class="table-wrapper">
+                        <table class="leads-table">
+                            <thead>
+                                <tr>
+                                    <th>Bidhaa (Item)</th>
+                                    <th>Bei ya Washindani (Competitor Price)</th>
+                                    <th>Bei Yetu (Our Offer)</th>
+                                    <th>Faida / Tofauti (Diff)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="price-matrix-body">
+                                <tr>
+                                    <td colspan="4" style="text-align: center; color: var(--text-secondary);">Tafadhali kimbiza mawakala kuona ulinganifu wa bei hapa.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- SWOT Interactive Canvas -->
+                <div class="swot-canvas-section" style="margin-top: 25px;">
+                    <h4>💡 Interactive SWOT Brainstorming Canvas</h4>
+                    <p style="font-size:12px; color:var(--text-secondary); margin-bottom:12px;">Bofya kadi yoyote au andika mawazo yako kubadilisha nguvu, udhaifu, fursa na changamoto za SWOT.</p>
+                    <div class="swot-canvas-grid">
+                        <div class="swot-quadrant strengths">
+                            <h5>💪 Strengths (Nguvu)</h5>
+                            <ul id="swot-strengths-list" contenteditable="true">
+                                <li>Huduma bora ya wateja</li>
+                                <li>Bidhaa za kiwango cha juu</li>
+                                <li>Uzoefu wa soko la ndani</li>
+                            </ul>
+                        </div>
+                        <div class="swot-quadrant weaknesses">
+                            <h5>⚠️ Weaknesses (Udhaifu)</h5>
+                            <ul id="swot-weaknesses-list" contenteditable="true">
+                                <li>Mtaji mdogo wa awali</li>
+                                <li>Uchache wa wafanyakazi</li>
+                                <li>Uhaba wa mitambo ya kisasa</li>
+                            </ul>
+                        </div>
+                        <div class="swot-quadrant opportunities">
+                            <h5>🚀 Opportunities (Fursa)</h5>
+                            <ul id="swot-opportunities-list" contenteditable="true">
+                                <li>Kukua kwa soko la Mbande</li>
+                                <li>Kutumia masoko ya kidijitali</li>
+                                <li>Mikopo ya biashara ndogondogo</li>
+                            </ul>
+                        </div>
+                        <div class="swot-quadrant threats">
+                            <h5>🔥 Threats (Changamoto)</h5>
+                            <ul id="swot-threats-list" contenteditable="true">
+                                <li>Bei ndogo za washindani</li>
+                                <li>Ongezeko la kodi</li>
+                                <li>Kupanda kwa gharama ya saruji</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analytics-summary-box" style="margin-top: 25px;">
+                    <h4>💡 AI Executive Insights</h4>
+                    <p id="analytics-insight-text">Tafadhali kimbiza mawakala wa Utafiti kwanza ili kupata takwimu halisi na kuzichakata katika mfumo wa chati.</p>
+                </div>
+            </div>
+
+            <!-- 3. PITCH DECK VIEW -->
+            <div id="deck-view" class="view-panel card">
+                <div class="deck-header">
+                    <h3>Auto-Generated Executive Pitch Deck 📊</h3>
+                    <p>Slaidi za wasilisho zilizotengenezwa kiotomatiki kutoka kwenye ripoti ya mawakala.</p>
+                </div>
+                <div class="deck-viewer-container">
+                    <div class="slide-card" id="active-slide">
+                        <h2 id="slide-title">Anzisha kazi kwanza...</h2>
+                        <ul id="slide-points">
+                            <li>Slaidi zitatengenezwa hapa pindi ukikimbiza Crew.</li>
+                        </ul>
+                    </div>
+                    <div class="deck-controls">
+                        <button id="prev-slide-btn" class="btn-secondary">◀ Safiri Nyuma</button>
+                        <span id="slide-counter">Slide 1 / 1</span>
+                        <button id="next-slide-btn" class="btn-secondary">Safiri Mbele ▶</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. DATA CHAT VIEW -->
+            <div id="chat-view" class="view-panel card chat-panel">
+                <div class="chat-header">
+                    <h3>Chat na Data Yako (Interactive AI Chatbot)</h3>
+                    <p>Uliza maswali, tengeneza ufafanuzi, au jadili na AI kuhusu ripoti iliyozalishwa au faili ulilolipakia.</p>
+                </div>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-box">
+                        <div class="chat-message system">
+                            <p><strong>Master chatbot:</strong> Hujambo! Nipo tayari kujibu maswali yoyote kulingana na faili ulilopakia au ripoti iliyotengenezwa na mawakala wetu. Uliza chochote.</p>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" placeholder="Andika ujumbe hapa...">
+                        <button id="send-chat-btn" class="glowing-btn">Tuma 💬</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. SCHEDULER VIEW -->
+            <div id="scheduler-view" class="view-panel card">
+                <div class="scheduler-header">
+                    <h3>Kazi Iliyoratibiwa (Agent Campaign Scheduler)</h3>
+                    <p>Panga na kuratibu kazi za mawakala kutekelezwa kiotomatiki kwa muda maalum (Background execution & SMTP report auto-mailing).</p>
+                </div>
+                <div class="scheduler-grid">
+                    <div class="scheduler-form">
+                        <div class="input-group">
+                            <label>Saa ya Utekelezaji (Time HH:MM):</label>
+                            <input type="time" id="schedule-time" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Kada ya Mawakala (Domain):</label>
+                            <select id="schedule-domain">
+                                <option value="marketing">Content Marketing</option>
+                                <option value="competitor">Competitor SWOT</option>
+                                <option value="leads">Lead Outreach</option>
+                                <option value="universal">Universal Agent</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Kigezo cha Kazi (Topic/URL/Industry):</label>
+                            <input type="text" id="schedule-input" placeholder="Weka maelezo ya kigezo hapa...">
+                        </div>
+                        <button id="save-schedule-btn" class="glowing-btn">Hifadhi Ratiba 📅</button>
+                    </div>
+                    <div class="scheduler-list">
+                        <h4>Ratiba Zilizopo</h4>
+                        <div class="table-wrapper">
+                            <table class="leads-table" id="schedule-table">
+                                <thead>
+                                    <tr>
+                                        <th>Saa</th>
+                                        <th>Kada</th>
+                                        <th>Kigezo</th>
+                                        <th>Hali</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="schedule-list-body">
+                                    <tr>
+                                        <td colspan="4" style="text-align: center; color: var(--text-secondary);">Hakuna ratiba iliyohifadhiwa bado.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. AGENT CONFIG VIEW -->
+            <div id="config-view" class="view-panel card">
+                <div class="config-header">
+                    <h3>Mipangilio ya Mawakala (Custom AI Agent Builder)</h3>
+                    <p>Badilisha role, backstory, na malengo ya mawakala wako ili kuendana na lugha ya biashara yako.</p>
+                </div>
+                <div class="config-tabs">
+                    <div class="config-form">
+                        <h4>🔍 Mtafiti (Researcher Agent)</h4>
+                        <div class="input-group">
+                            <label>Agent Role:</label>
+                            <input type="text" id="cfg-researcher-role" value="Mtafiti wa Masoko">
+                        </div>
+                        <div class="input-group">
+                            <label>Agent Goal:</label>
+                            <input type="text" id="cfg-researcher-goal" value="Tafuta mada na habari za hivi punde mtandaoni kuhusu mada.">
+                        </div>
+                        <div class="input-group">
+                            <label>Agent Backstory:</label>
+                            <textarea id="cfg-researcher-backstory" rows="2">Wewe ni mtaalamu wa masoko. Unatafuta data na mada zinazovuma mtandaoni pamoja na kuchambua ripoti za ndani.</textarea>
+                        </div>
+
+                        <h4 style="margin-top: 20px;">✍️ Mwandishi (Writer Agent)</h4>
+                        <div class="input-group">
+                            <label>Agent Role:</label>
+                            <input type="text" id="cfg-writer-role" value="Mwandishi wa Maudhui">
+                        </div>
+                        <div class="input-group">
+                            <label>Agent Goal:</label>
+                            <input type="text" id="cfg-writer-goal" value="Andika makala ya kuvutia na posti ya mitandao ya kijamii kulingana na ripoti ya utafiti.">
+                        </div>
+                        <div class="input-group">
+                            <label>Agent Backstory:</label>
+                            <textarea id="cfg-writer-backstory" rows="2">Wewe ni mwandishi mahiri. Unageuza takwimu kuwa hadithi za kuvutia wateja.</textarea>
+                        </div>
+
+                        <h4 style="margin-top: 20px;">⚖️ Mhariri (Editor Agent)</h4>
+                        <div class="input-group">
+                            <label>Agent Role:</label>
+                            <input type="text" id="cfg-editor-role" value="Mhariri Mkuu">
+                        </div>
+                        <div class="input-group">
+                            <label>Agent Goal:</label>
+                            <input type="text" id="cfg-editor-goal" value="Pitia kazi, sahihisha lugha, na hakikisha ina vigezo vyote vya SEO na ubora.">
+                        </div>
+                        <div class="input-group">
+                            <label>Agent Backstory:</label>
+                            <textarea id="cfg-editor-backstory" rows="2">Wewe ni mhariri mwenye jicho la kipekee. Unahakikisha kazi inakuwa bora 100%.</textarea>
+                        </div>
+
+                        <button id="save-prompts-btn" class="glowing-btn" style="margin-top: 20px;">Hifadhi Mipangilio ya Mawakala ⚙️</button>
+                        <span id="prompts-status" style="margin-left: 15px; font-size: 13px;"></span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

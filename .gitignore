@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+build/
+dist/
+.env
+*.pyc
+uploads/
+report.pdf
+leads_database.csv
+marketing_result.md
+social_media_post.md
+desktop_run.spec
